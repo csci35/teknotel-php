@@ -1,0 +1,28 @@
+RewriteEngine On
+RewriteBase /teknotel/
+
+# Charset
+AddDefaultCharset UTF-8
+php_value default_charset "UTF-8"
+php_value mbstring.internal_encoding "UTF-8"
+
+# 1. Gerçek dosya veya klasörse olduğu gibi sun
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# 2. Müşteri takip portalı
+RewriteRule ^track/?$ track.php [QSA,L]
+
+# 3. Kök (/teknotel/) → admin giriş
+RewriteRule ^$ admin/index.php [L]
+
+# 4. Admin sayfaları (/teknotel/admin/xxx)
+RewriteRule ^admin/([a-z0-9_]+)/?$ admin/index.php?p=$1 [QSA,L]
+RewriteRule ^admin/?$ admin/index.php [L]
+
+# 5. Mağaza + sayfa (/teknotel/izmir/dashboard)
+RewriteRule ^([a-z0-9_-]+)/([a-z0-9_.-]+)/?$ store/index.php?s=$1&p=$2 [QSA,L]
+
+# 6. Sadece mağaza adı (/teknotel/izmir/)
+RewriteRule ^([a-z0-9_-]+)/?$ store/index.php?s=$1&p=dashboard [QSA,L]
